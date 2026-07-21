@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Dost 💔</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #ffc3a0, #ffafbd);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    overflow:hidden;
+  }
+  @keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+  }
+  .card {
+    background: rgba(255,255,255,0.9);
+    padding: 40px 35px;
+    border-radius: 25px;
+    text-align:center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    max-width: 420px;
+    z-index: 2;
+    animation: popIn 0.8s ease;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.7); opacity:0; }
+    100% { transform: scale(1); opacity:1; }
+  }
+  .card h1 {
+    font-size: 2rem;
+    color:#d1477a;
+    margin-bottom: 10px;
+  }
+  .card p {
+    color:#555;
+    font-size: 1rem;
+    line-height:1.6;
+    margin-bottom: 20px;
+  }
+  #msgBox {
+    min-height: 30px;
+    font-weight: bold;
+    color:#c2185b;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+  }
+  .btn-group {
+    display:flex;
+    gap: 15px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  button {
+    border:none;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor:pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  #yesBtn {
+    background:#4CAF50;
+    color:white;
+    box-shadow: 0 5px 15px rgba(76,175,80,0.4);
+  }
+  #yesBtn:hover { transform: scale(1.08); }
+  #noBtn {
+    background:#eee;
+    color:#333;
+  }
+  .heart {
+    position:absolute;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    z-index:1;
+    opacity:0.8;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity:1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1 id="heading">I'm really sorry 🥺</h1>
+  <p>I know I wasn't talking to you nicely, and that wasn't fair to you.
+  You're my best friend and I don't want a silly mistake of mine to come between us.
+  <div id="msgBox"></div>
+  <div class="btn-group">
+    <button id="yesBtn" onclick="forgive()">Yes, I forgive you 🤗</button>
+    <button id="noBtn" onclick="tease()">Still mad 😤</button>
+  </div>
+</div>
+
+<script>
+  const teaseMessages = [
+    "Arre please yaar 🥺",
+    "I'll get you your favorite snack, promise!",
+    "Best friends don't stay mad forever na?",
+    "Okayyy I really really mean it this time 💗",
+    "I'm not clicking away till you forgive me 😭"
+   
+  ];
+  let teaseIndex = 0;
+  const noBtn = document.getElementById('noBtn');
+  const msgBox = document.getElementById('msgBox');
+
+  function tease() {
+    msgBox.textContent = teaseMessages[teaseIndex % teaseMessages.length];
+    teaseIndex++;
+    const yesBtn = document.getElementById('yesBtn');
+    let size = parseFloat(getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = (size + 1) + "px";
+  }
+
+  function forgive() {
+    document.getElementById('heading').textContent = "Yay! Love you dost! 💖";
+    msgBox.textContent = "Best friends forever, no matter what 🤍";
+    document.querySelector('.btn-group').style.display = "none";
+    launchHearts(40);
+  }
+
+  function launchHearts(count) {
+    const emojis = ["💖","💕","🎉","✨","💗"];
+    for (let i=0; i<count; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      h.style.left = Math.random()*100 + "vw";
+      h.style.animationDuration = (3 + Math.random()*3) + "s";
+      h.style.fontSize = (16 + Math.random()*20) + "px";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 6000);
+    }
+  }
+
+  setInterval(()=>launchHearts(1), 800);
+</script>
+
+</body>
+</html>
